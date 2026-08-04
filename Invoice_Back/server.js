@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 
+const db = require('./db/connection.js');
 const invoiceTable = require('./model/invoiceModel.js');
 const clientTable = require('./model/clientModel.js');
 const userTable = require('./model/userModel.js');
@@ -36,10 +37,19 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  // Ensure tables exist (order matters: user -> client -> invoice for FKs).
-  userTable();
-  clientTable();
-  invoiceTable();
-});
+// 1) Create the database if needed, 2) start the server, 3) ensure tables exist.
+db.ensureDatabase()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+      // Order matters: user -> client -> invoice (foreign keys).
+      userTable();
+      clientTable();
+      invoiceTable();
+    });
+  })
+  .catch((err) => {
+    console.error('Could not initialise the database:', err.message);
+    console.error('Is MySQL running and are the DB_* values in .env correct?');
+    process.exit(1);
+  });

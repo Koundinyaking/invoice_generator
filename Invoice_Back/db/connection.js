@@ -1,26 +1,38 @@
 require('dotenv').config();
 const mysql = require('mysql2');
 
-// Use a connection pool so idle connections don't get dropped and
-// concurrent requests can be served reliably.
-const pool = mysql.createPool({
+const dbName = process.env.DB_NAME || 'invoiceland';
+const baseConfig = {
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'invoiceland',
+};
+
+// Connection pool (targets the app database) — used everywhere in the app.
+const pool = mysql.createPool({
+  ...baseConfig,
+  database: dbName,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
 });
 
-// Verify connectivity once at startup (does not block the pool).
-pool.getConnection((err, connection) => {
-  if (err) {
-    console.error('Error connecting to the database:', err.message);
-    return;
-  }
-  console.log('Connected to the MySQL database.');
-  connection.release();
-});
+// Create the database if it doesn't exist yet. Connects WITHOUT a database
+// first, runs CREATE DATABASE IF NOT EXISTS, then the pool above can be used.
+// This makes a fresh clone work with only MySQL + credentials — no manual setup.
+const ensureDatabase = () =>
+  new Promise((resolve, reject) => {
+    const boot = mysql.createConnection(baseConfig);
+    boot.query(
+      `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+      (err) => {
+        boot.end();
+        if (err) return reject(err);
+        console.log(`Database "${dbName}" is ready.`);
+        resolve();
+      }
+    );
+  });
 
 module.exports = pool;
+module.exports.ensureDatabase = ensureDatabase;
