@@ -1,0 +1,185 @@
+.inv-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 24px 16px 60px;
+}
+
+.inv-toolbar {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.inv-toolbar .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--ink-700);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font);
+}
+.inv-toolbar .back:hover { border-color: var(--brand-300); color: var(--brand-700); }
+
+/* The invoice sheet */
+.invoice {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 48px 52px;
+  color: var(--ink-800);
+}
+
+.inv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.inv-tag {
+  color: var(--brand-700);
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  font-size: 14px;
+}
+.inv-logo-box {
+  width: 150px;
+  height: 92px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink-400);
+  font-size: 12px;
+  text-align: center;
+}
+/* Use max-width/height (not object-fit) so html2canvas renders the whole
+   logo in the PDF instead of clipping it to the box height. */
+.inv-logo-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.inv-recip { text-align: right; color: var(--ink-400); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 8px; }
+
+.inv-hr { height: 2px; background: var(--gradient); border: none; border-radius: 2px; margin: 22px 0; }
+
+.inv-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 8px;
+}
+.inv-label { font-weight: 700; font-size: 12.5px; color: var(--ink-600); margin-bottom: 5px; display: block; }
+
+/* Inputs that blend into the sheet */
+.inv-input, .inv-area {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--ink-900);
+  outline: none;
+  background: #fdfdff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.inv-input:focus, .inv-area:focus { border-color: var(--brand-500); box-shadow: 0 0 0 3px var(--brand-100); }
+.inv-area { resize: vertical; min-height: 74px; line-height: 1.5; }
+.inv-input.strong { font-weight: 700; font-size: 18px; }
+
+/* Items table */
+.inv-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.inv-table th {
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 8px;
+  text-align: left;
+}
+.inv-table th:first-child { border-top-left-radius: 8px; }
+.inv-table th:last-child { border-top-right-radius: 8px; }
+.inv-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.inv-table td .inv-input { border: 1px solid transparent; background: transparent; }
+.inv-table td .inv-input:focus { border-color: var(--brand-300); background: #fff; }
+.inv-amt { font-weight: 700; white-space: nowrap; }
+.row-del {
+  border: none; background: #fef2f2; color: var(--danger);
+  width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.add-row {
+  margin-top: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1.5px dashed var(--brand-200); color: var(--brand-700); background: var(--brand-50);
+  padding: 9px 16px; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-family: var(--font);
+}
+
+/* Totals */
+.inv-totals { display: flex; justify-content: flex-end; margin-top: 24px; }
+.inv-totals .box { width: 320px; }
+.inv-totals .line { display: flex; justify-content: space-between; padding: 7px 0; color: var(--ink-600); font-size: 14px; }
+.inv-totals .grand {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 8px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--gradient); color: #fff; font-weight: 800; font-size: 18px;
+}
+.gst-input { width: 70px; }
+
+/* Payment / scanner */
+.inv-pay {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px;
+  margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.inv-bank .brow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.inv-bank .brow span { width: 110px; color: var(--ink-500); font-size: 13px; }
+.inv-scan { text-align: center; }
+.inv-scan .scan-box {
+  width: 170px; height: 170px; margin: 0 auto;
+  border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+  display: grid; place-items: center; overflow: hidden; background: #fdfdff; color: var(--ink-400);
+  cursor: pointer;
+}
+.inv-scan .scan-box img { width: 100%; height: 100%; object-fit: contain; }
+.inv-scan .scan-box:hover { border-color: var(--brand-400); color: var(--brand-600); }
+.inv-scan .cap { margin-top: 10px; font-size: 12.5px; color: var(--ink-500); }
+.scan-actions { margin-top: 8px; }
+.scan-actions button {
+  background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12.5px; font-weight: 600;
+}
+
+.inv-notes { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--ink-600); font-size: 13px; }
+.inv-notes h4 { color: var(--ink-800); margin-bottom: 6px; }
+.inv-notes ol { margin: 6px 0 0 18px; padding: 0; }
+.inv-notes li { margin-bottom: 3px; }
+
+.inv-generate {
+  max-width: 900px; margin: 22px auto 0; text-align: center;
+}
+
+/* Export mode: make inputs look like printed text, hide controls */
+.invoice.exporting .inv-input,
+.invoice.exporting .inv-area {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  resize: none;
+}
+.invoice.exporting .no-print { display: none !important; }
+.invoice.exporting .scan-box,
+.invoice.exporting .inv-logo-box { border-color: transparent !important; }
+
+@media (max-width: 720px) {
+  .invoice { padding: 28px 20px; }
+  .inv-meta { grid-template-columns: 1fr; }
+  .inv-pay { grid-template-columns: 1fr; }
+  .inv-totals .box { width: 100%; }
+}
